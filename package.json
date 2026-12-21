@@ -1,0 +1,15 @@
+{
+  "name": "learn-in-winter-wonderland-2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Digital registration, attendance and synchronized phone-screen lighting for Learn In Winter Wonderland 2026",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
