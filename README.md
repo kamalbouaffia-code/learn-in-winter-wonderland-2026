@@ -1,32 +1,29 @@
 # Learn In Winter Wonderland 2026
 
-Digital participant registration, QR check-in, organizer dashboard and synchronized phone-screen lighting.
+A Cloudflare Worker + static site version of the Learn IN event registration and QR check-in application.
 
-## Files
-- `server.js` — Express API and Socket.IO live broadcasts.
-- `public/` — registration page, admin dashboard and audience light-show page.
-- `schema.sql` — Supabase database setup.
-- `.env.example` — required server environment variables.
+## What is included
+- Beige/nude event landing page with the supplied white Learn IN logo.
+- Participant registration with one registration per phone number.
+- Personal QR pass generation in the browser.
+- Organizer login, participant list, QR check-in, and lighting controls.
+- Worker API endpoints backed by Supabase REST; service-role credentials remain server-side.
 
-## Setup
-1. Create a Supabase project.
-2. Open **SQL Editor**, paste all of `schema.sql`, and run it.
-3. Copy the Supabase Project URL and the `service_role` key from Project Settings → API. Keep the service-role key private.
-4. Deploy this repository as a **Web Service** on Render. Build command: `npm install`. Start command: `npm start`.
-5. Add these Render environment variables:
-   - `SUPABASE_URL`
-   - `SUPABASE_SERVICE_ROLE_KEY`
-   - `ADMIN_PASSWORD` (use a long unique password, at least 12 characters)
-   - `MAX_PARTICIPANTS=300`
-   - `EVENT_NAME=Learn In Winter Wonderland 2026`
-6. Open the deployed URL to register participants.
-7. Open `/admin` to sign in and manage check-in/lighting.
-8. Open `/screen` on participant phones for the synchronized light show.
+## Free deployment
+1. Create a Supabase project on the Free plan.
+2. In Supabase **SQL Editor**, run the complete `schema.sql` file.
+3. In Cloudflare, open this Worker and go to **Settings → Variables and Secrets**.
+4. Add these as encrypted secrets:
+   - `SUPABASE_URL` — the Project URL from Supabase.
+   - `SUPABASE_SERVICE_ROLE_KEY` — the service-role/secret key. Never place this in browser code or GitHub.
+   - `ADMIN_PASSWORD` — a unique password of at least 16 characters.
+5. Push the repository changes to GitHub. Cloudflare Workers Builds should redeploy using `wrangler.jsonc` and `worker.js`.
+6. Test `/health`, then make one test registration and check that the participant appears in Supabase.
 
-## Important
-- Never put the Supabase service-role key in frontend code or commit `.env`.
-- The admin password is used to protect organizer API routes. Use a strong unique password and keep `/admin` private.
-- Camera QR scanning requires HTTPS and browser camera permission.
-- Keep the light-show page open on each phone; enable screen brightness and prevent devices from sleeping.
-- This is an initial MVP. Before the event, test registration, duplicate phone rejection, QR check-in, multiple organizer devices and synchronized screens on real phones. For 300 concurrent devices, conduct a load test before relying on it for the live event.
-- This version does not send SMS/email confirmations automatically.
+## Important operational notes
+- The app is not ready for real participants until the three Cloudflare secrets are configured and a real test registration succeeds.
+- Supabase Free may pause inactive projects; open and test the project before event day.
+- Cloudflare and Supabase free plans have usage limits and may change. No paid upgrade is required by this code, but uninterrupted availability cannot be guaranteed by a free service.
+- QR camera scanning requires HTTPS and camera permission.
+- Admin access is at `/admin`; the audience screen is at `/screen`.
+- The service-role key must remain an encrypted Cloudflare secret and must never be committed to the repository.

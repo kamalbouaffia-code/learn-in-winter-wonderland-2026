@@ -3,7 +3,7 @@ let people = [], scanner = null;
 const $ = id => document.getElementById(id);
 async function api(path, options={}) {
   const r = await fetch(path, { ...options, headers:{ "Content-Type":"application/json", ...(token?{Authorization:`Bearer ${token}`} : {}), ...(options.headers||{}) } });
-  const d = await r.json(); if (!r.ok) throw new Error(d.error || "Request failed"); return d;
+  const raw = await r.text(); let d={}; try { d=raw?JSON.parse(raw):{}; } catch { throw new Error("The server returned an invalid response."); } if (!r.ok) throw new Error(d.error || `Request failed (HTTP ${r.status})`); return d;
 }
 function showDashboard() { $("loginPanel").hidden=true; $("dashboard").hidden=false; load(); }
 $("loginForm").onsubmit = async e => {
@@ -22,4 +22,4 @@ $("manualCheck").onclick=()=>checkin($("manualToken").value.trim());
 $("startScan").onclick=async()=>{try{if(scanner){await scanner.stop();scanner.clear();scanner=null;$("startScan").textContent="START CAMERA SCANNER";return;}scanner=new Html5Qrcode("reader");await scanner.start({facingMode:"environment"},{fps:10,qrbox:{width:230,height:230}},async decoded=>{await scanner.stop();scanner.clear();scanner=null;$("startScan").textContent="START CAMERA SCANNER";await checkin(decoded);},()=>{});$("startScan").textContent="STOP CAMERA SCANNER";}catch(e){$("scanMessage").textContent="Camera unavailable. Check browser permission and HTTPS.";}}
 $("applyLighting").onclick=async()=>{try{await api("/api/admin/lighting",{method:"POST",body:JSON.stringify({mode:$("mode").value,color:$("color").value,brightness:Number($("brightness").value),effect:$("effect").value})});$("lightingMessage").textContent="Lighting broadcast sent to connected screens.";}catch(e){$("lightingMessage").textContent=e.message;}}
 if(token)showDashboard();
-const socket=io();socket.on("counts",renderStats);
+setInterval(()=>{ if(token && !$("dashboard").hidden) load(); }, 15000);

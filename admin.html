@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Organizer dashboard · Learn In</title><link rel="stylesheet" href="/styles.css"></head>
 <body class="admin-page">
-<header class="admin-top"><a class="brand compact" href="/"><div class="brand-mark">LI</div><div><div class="brand-name">LEARN IN</div><div class="brand-sub">ORGANIZER CONTROL</div></div></a><a class="screen-link" href="/screen" target="_blank">OPEN LIGHT SHOW ↗</a></header>
+<header class="admin-top"><a class="brand compact" href="/"><div class="brand-logo-wrap compact-logo"><img class="brand-logo" src="/learnin-logo-white.png" alt="Learn IN"></div><div><div class="brand-name">LEARN IN</div><div class="brand-sub">ORGANIZER CONTROL</div></div></a><a class="screen-link" href="/screen" target="_blank">OPEN LIGHT SHOW ↗</a></header>
 <main class="admin-wrap">
 <section id="loginPanel" class="panel login-panel"><p class="eyebrow">RESTRICTED ACCESS</p><h1>Organizer login</h1><form id="loginForm"><label>Admin password<input type="password" id="password" required autocomplete="current-password"></label><button class="gold-button">SIGN IN →</button><p id="loginMessage" class="message"></p></form></section>
 <div id="dashboard" hidden>
@@ -12,4 +12,4 @@
 <button id="applyLighting" class="gold-button">BROADCAST TO ALL SCREENS →</button><p id="lightingMessage" class="message"></p></section>
 <section class="panel"><div class="section-title"><div><p class="eyebrow">GUEST LIST</p><h2>Participants</h2></div><button id="refresh" class="outline-button">REFRESH</button></div><input id="filter" class="search" placeholder="Search name or phone"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Status</th></tr></thead><tbody id="people"></tbody></table></div></section>
 </div></main>
-<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script><script src="/socket.io/socket.io.js"></script><script src="/admin.js"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script><script src="/admin.js"></script></body></html>
