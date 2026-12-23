@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#DCC8B2"><title>Learn In Winter Wonderland 2026</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="register-page">
+<header class="brand"><div class="brand-logo-wrap"><img class="brand-logo" src="/learnin-logo-white.png" alt="Learn IN"></div><div><div class="brand-name">LEARN IN</div><div class="brand-sub">WINTER WONDERLAND 2026</div></div></header>
+<main class="register-wrap">
+  <div class="snow">✦　❄　✧　❄　✦</div>
+  <p class="eyebrow">YOU ARE INVITED</p>
+  <h1>Winter<br><span>Wonderland</span></h1>
+  <p class="intro">Register now and receive your personal digital pass.</p>
+  <section class="panel">
+    <h2>Participant registration</h2>
+    <form id="registerForm">
+      <label>Full name<input name="full_name" required minlength="2" maxlength="100" placeholder="Your full name" autocomplete="name"></label>
+      <label>Phone number<input name="phone" required minlength="6" maxlength="30" placeholder="+213 ..." autocomplete="tel"></label>
+      <label>Email <span class="optional">(optional)</span><input name="email" type="email" maxlength="120" placeholder="you@example.com" autocomplete="email"></label>
+      <button class="gold-button" type="submit">GET MY DIGITAL PASS <span>→</span></button>
+      <p id="formMessage" class="message" role="status"></p>
+    </form>
+  </section>
+  <p class="footnote">One registration per phone number · Keep your QR pass safe.</p>
+</main>
+<section id="pass" class="pass-overlay" hidden>
+  <div class="pass-card">
+    <button class="close" id="closePass" aria-label="Close">×</button>
+    <div class="brand-logo-wrap compact-logo"><img class="brand-logo" src="/learnin-logo-white.png" alt="Learn IN"></div><p class="eyebrow">YOUR DIGITAL PASS</p>
+    <h2 id="passName"></h2><p id="passEvent" class="pass-event"></p>
+    <div id="qrCode" class="qr-box"></div>
+    <p class="pass-note">Show this QR code to the event team at the entrance.</p>
+    <button class="outline-button" id="downloadPass">SAVE QR CODE</button>
+  </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+<script src="/register.js"></script>
+</body></html>
